@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="card-title mb-3">Get in touch</h1>
+          <p class="text-muted">Have a question? Send a message and we'll respond.</p>
+
+          <!-- Contact form. We use HTML5 validation attributes and a small JS snippet
+               for nicer client-side validation. Always complement client-side checks
+               with server-side validation (see app.py). -->
+          <form method="post" id="contactForm" novalidate>
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" name="name" required minlength="2" value="{{ form_data.name if form_data is defined }}">
+              <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" name="email" required value="{{ form_data.email if form_data is defined }}">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" class="form-control" id="subject" name="subject" required minlength="3" value="{{ form_data.subject if form_data is defined }}">
+              <div class="invalid-feedback">Please enter a subject (at least 3 characters).</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="6" required minlength="5">{{ form_data.message if form_data is defined }}</textarea>
+              <div class="invalid-feedback">Please enter a message (at least 5 characters).</div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple Bootstrap-friendly client-side validation script
+    (function () {
+      'use strict'
+      const form = document.getElementById('contactForm')
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })()
+  </script>
+
+{% endblock %}
